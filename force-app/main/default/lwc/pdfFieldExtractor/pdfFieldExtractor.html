@@ -1,0 +1,34 @@
+<template>
+    <lightning-card title="PDF Field Extractor">
+        <template if:true={isLibReady}>
+            <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+                <lightning-input
+                    type="file"
+                    label="Upload PDF"
+                    accept=".pdf"
+                    onchange={handleFileChange}
+                ></lightning-input>
+
+                <template if:true={isProcessing}>
+                    <lightning-spinner alternative-text="Processing" size="small"></lightning-spinner>
+                </template>
+
+                <template if:true={errorMessage}>
+                    <p class="slds-text-color_error slds-p-top_small">{errorMessage}</p>
+                </template>
+
+                <template if:true={hasFields}>
+                    <lightning-datatable
+                        key-field="name"
+                        data={fields}
+                        columns={columns}
+                        hide-checkbox-column
+                    ></lightning-datatable>
+                </template>
+            </div>
+        </template>
+        <template if:false={isLibReady}>
+            <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+        </template>
+    </lightning-card>
+</template>
